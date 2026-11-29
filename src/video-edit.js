@@ -64,7 +64,7 @@ function splitTitle(name) {
 function probe(videoPath) {
   const out = execFileSync('ffprobe', [
     '-v', 'error', '-select_streams', 'v:0',
-    '-show_entries', 'stream=width,height:format=duration',
+    '-show_entries', 'stream=width,height,color_space:format=duration',
     '-of', 'json', videoPath,
   ]).toString();
   const json = JSON.parse(out);
@@ -72,7 +72,7 @@ function probe(videoPath) {
   if (!Number.isFinite(duration) || duration <= 0) {
     throw new Error(`動画の長さを取得できませんでした。動画ファイルが壊れている可能性があります: ${videoPath}`);
   }
-  return { width: json.streams[0].width, height: json.streams[0].height, duration };
+  return { width: json.streams[0].width, height: json.streams[0].height, duration, colorSpace: json.streams[0].color_space || '' };
 }
 
 // 動画の上に、料理名(大きく)と「富士駅から徒歩10分」(小さく)を入れるフィルタを作る。
@@ -178,7 +178,9 @@ function buildStyledOverlay(style, dishName, { width, height }, workDir) {
     const storeTop = ruleY + Math.round(width * 0.03);
     const subTop = style === 'hand' ? storeTop + Math.round(storeSize * 1.3) : ruleY + Math.round(width * 0.03);
     const bandTop = top - Math.round(width * 0.04);
-    parts.push(...softBand(bandTop, subTop + subSize + Math.round(width * 0.04) - bandTop, style === 'mincho' ? 0.34 : 0.3));
+    // 2026-11-29、たけしさんの指摘「色が抜けて、おいしそうに見えない」。店名の行を足して帯が画面の半分近くまで伸び、
+    // 料理の上に3割の黒がかかっていた。帯は薄くし(0.3→0.14)、読みやすさは文字ごとのにじみ(pushWithHalo)で保つ。
+    parts.push(...softBand(bandTop, subTop + subSize + Math.round(width * 0.04) - bandTop, style === 'mincho' ? 0.34 : 0.14));
     if (style === 'hand') {
       pushWithHalo(parts, `fontfile='${styleFont(f.sub)}':textfile='${write('store', STORE_TEXT)}':fontsize=${storeSize}:x=(w-text_w)/2:y=${storeTop}:${fadeIn(0.9)}`, accentColor, Math.max(2, Math.round(storeSize * 0.1)));
     }
@@ -232,6 +234,12 @@ function renderFinalVideo(inputVideoPath, musicPath, outputPath, { dishName, wor
   const wd = workDir || path.dirname(outputPath);
   let vchain = 'null';
   if (dishName) vchain = style === 'basic' ? buildOverlayFilter(dishName, info, wd) : buildStyledOverlay(style, dishName, info, wd);
+  // 2026-11-29、色抜けの対策。①Geminiの動画は色の約束ごとがBT.601(smpte170m)なのに、出力をBT.709と書いていたので、
+  // 赤みが落ちて見えていた。BT.601のものは、BT.709に正しく変換してから書く。②料理がおいしそうに見えるよう、
+  // ほんの少しだけ鮮やかに(彩度+12%・コントラスト+4%)。文字入れの前にかけて、文字の色は変えない。
+  const grade = 'eq=saturation=1.12:contrast=1.04';
+  const matrix = /^(smpte170m|bt470bg|bt601)/.test(info.colorSpace) ? 'colormatrix=bt601:bt709,' : '';
+  vchain = `${matrix}${grade},${vchain}`;
   const vol = meanVolumeDb(inputVideoPath);
   const keepOriginal = vol !== null && vol > KEEP_ORIGINAL_AUDIO_DB;
   console.log(`元の音声: ${vol === null ? 'なし' : vol + 'dB'} → ${keepOriginal ? '元の音声を残してBGMを小さく重ねる' : 'BGMだけにする'}`);
