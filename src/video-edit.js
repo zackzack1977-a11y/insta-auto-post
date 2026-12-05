@@ -263,7 +263,11 @@ function renderFinalVideo(inputVideoPath, musicPath, outputPath, { dishName, wor
     '-color_trc', 'bt709',
     '-color_range', 'tv',
     '-preset', 'medium',
-    '-crf', '18',
+    // 2026-12-05、から揚げの動画が25.6MBになり、Discordで見せるリンク(jsDelivr、1ファイル20MBまで)が断られた。
+    // 画質の上限を決めて、15秒で14MBほどに収める(スマホで見て差は出ない)。
+    '-crf', '20',
+    '-maxrate', '7M',
+    '-bufsize', '14M',
     '-pix_fmt', 'yuv420p',
     '-profile:v', 'high',
     '-level', '4.0',
