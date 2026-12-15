@@ -100,5 +100,28 @@
       "v1_ChdzLWtHYV9DaEpQeU0xc2dQdnRuSjhROBIXcy1rR2FfQ2hKUHlNMXNnUHZ0bko4UTg",
       "v1_ChYydWtHYTZfckxhU0ZpTE1QbHNlSFFREhYydWtHYTZfckxhU0ZpTE1QbHNlSFFR"
     ]
+  },
+  {
+    "at": "2026-12-15T07:15:58.914Z",
+    "photo": "生ハムと半熟卵のビスマルクピザ.jpg",
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 16,
+    "usd": 1.12,
+    "result": "ok",
+    "reason": "生ハム・半熟卵・チーズの盛り付けは全コマで元写真と同じで、料理が別物になっている箇所はありません。湯気が足されている程度で、背景もカメラ移動に合わせて変わっており、不自然な場面切り替えやゆがみ、崩れ、人や手の映り込みも見当たりません。",
+    "portrait": true,
+    "style": "outpaint-2shots",
+    "outpaint": {
+      "outpainted": false,
+      "ssim": 1,
+      "model": null
+    },
+    "action": "Thin wisps of steam rise and curl gently from the hot pizza throughout the shot, and the melted cheese carries a slight glisten. The soft-boiled egg stays intact.",
+    "camera": "low-orbit + push-macro",
+    "prompt": "[1] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Prosciutto and Soft-Boiled Egg Bismarck Pizza\" served on a round white plate, on a dark scratched wooden table (a thin crust pizza with melted golden cheese, fanned slices of prosciutto, a soft-boiled egg in the center sprinkled with dried parsley and black pepper). Thin wisps of steam rise and curl gently from the hot pizza during the entire shot, never freezing, and the melted cheese keeps a slight glisten. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: from 0 to 3 seconds the camera smoothly lowers toward table height while moving a little closer to the dish; from 3 to 8 seconds it glides sideways in a slow arc of about 25 degrees around the dish, the dark background visibly sliding past behind the plate. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.\n[2] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Prosciutto and Soft-Boiled Egg Bismarck Pizza\" served on a round white plate, on a dark scratched wooden table (a thin crust pizza with melted golden cheese, fanned slices of prosciutto, a soft-boiled egg in the center sprinkled with dried parsley and black pepper). Thin wisps of steam rise and curl gently from the hot pizza during the entire shot, never freezing, and the melted cheese and the egg white keep a soft glisten. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: from 0 to 2 seconds the camera holds the start framing and begins to drift forward; from 2 to 8 seconds it pushes in slowly and steadily toward the center of the pizza, ending in a close-up of the glossy soft-boiled egg, the rosy prosciutto folds and the bubbly melted cheese, with steam clearly visible. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.",
+    "interactionIds": [
+      "v1_ChdWdWtnYTRLZUd0V2NfdU1QcVkyOWtRaxIXVnVrZ2E0S2VHdFdjX3VNUHFZMjlrUWs",
+      "v1_ChdldWtnYTlXNUY0S2ItOFlQeHVMYWdBaxIXZXVrZ2E5VzVGNEtiLThZUHh1TGFnQWs"
+    ]
   }
 ]
