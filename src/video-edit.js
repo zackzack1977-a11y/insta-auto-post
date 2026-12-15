@@ -4,7 +4,6 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ACCESS_TEXT = '富士駅から徒歩10分';
 const STORE_TEXT = 'Food & Bar Zack';
 
 // 日本語の太字フォント。GitHub Actions(Ubuntu)は fonts-noto-cjk、手元のWindowsは游ゴシック等。
@@ -75,7 +74,7 @@ function probe(videoPath) {
   return { width: json.streams[0].width, height: json.streams[0].height, duration, colorSpace: json.streams[0].color_space || '' };
 }
 
-// 動画の上に、料理名(大きく)と「富士駅から徒歩10分」(小さく)を入れるフィルタを作る。
+// 動画の上に、料理名(大きく)を入れるフィルタを作る(2026-12-15、たけしさんの指示で「富士駅から徒歩10分」は外した)。
 // 位置は上から17%あたり。プロフィールの一覧(縦3:4で上下が切られる)でも切れず、
 // リールの下側のボタンや説明文とも重ならない場所。文字の後ろに薄い黒の帯を敷いて読みやすくする。
 // 文字はファイル経由で渡す(日本語や記号をフィルタの中に直接書くと、逃がし方で崩れるため)。
@@ -84,13 +83,12 @@ function buildOverlayFilter(dishName, { width, height }, workDir) {
   const lines = splitTitle(dishName);
   const maxLen = Math.max(...lines.map((l) => [...l].length));
   const titleSize = Math.round(Math.min(width * 0.12, (width * 0.86) / maxLen));
-  const subSize = Math.round(width * 0.05);
   const lineGap = Math.round(titleSize * 0.25);
   const top = Math.round(height * 0.17);
   const pad = Math.round(titleSize * 0.35);
-  const subTop = top + lines.length * titleSize + (lines.length - 1) * lineGap + Math.round(subSize * 0.7);
+  const titleBottom = top + lines.length * titleSize + (lines.length - 1) * lineGap;
   const bandTop = top - pad;
-  const bandHeight = subTop + subSize + pad - bandTop;
+  const bandHeight = titleBottom + pad - bandTop;
 
   fs.mkdirSync(workDir, { recursive: true });
   const parts = [`drawbox=x=0:y=${bandTop}:w=iw:h=${bandHeight}:color=black@0.38:t=fill`];
@@ -101,9 +99,6 @@ function buildOverlayFilter(dishName, { width, height }, workDir) {
     const y = top + i * (titleSize + lineGap);
     parts.push(`drawtext=${common}:textfile='${filterPath(file)}':fontsize=${titleSize}:x=(w-text_w)/2:y=${y}`);
   });
-  const subFile = path.join(workDir, 'overlay_sub.txt');
-  fs.writeFileSync(subFile, ACCESS_TEXT, 'utf8');
-  parts.push(`drawtext=fontfile='${font}':fontcolor=white@0.95:borderw=2:bordercolor=black@0.5:textfile='${filterPath(subFile)}':fontsize=${subSize}:x=(w-text_w)/2:y=${subTop}`);
   return parts.join(',');
 }
 
@@ -171,16 +166,16 @@ function buildStyledOverlay(style, dishName, { width, height }, workDir) {
     const titleTop = top + Math.round(accentSize * 1.35);
     const titleBottom = titleTop + lines.length * titleSize + (lines.length - 1) * lineGap;
     const ruleY = titleBottom + Math.round(width * 0.03);
-    const subSize = Math.round(width * 0.042);
     // 2026-11-25、たけしさんの指摘: 料理名の下が「富士駅から徒歩10分」だけだと、料理が駅から10分のように読めて、
-    // お店の名前も無い。手書き風(hand)は、線の下に店名、その下に「富士駅から徒歩10分」を置く。
+    // お店の名前も無い。手書き風(hand)は、線の下に店名を置く。
+    // 2026-12-15、たけしさんの指示「10分では着かない」で、「富士駅から徒歩10分」の行は外した(道のりの文は入れない)。
     const storeSize = style === 'hand' ? Math.round(width * 0.058) : 0;
     const storeTop = ruleY + Math.round(width * 0.03);
-    const subTop = style === 'hand' ? storeTop + Math.round(storeSize * 1.3) : ruleY + Math.round(width * 0.03);
+    const bandBottom = style === 'hand' ? storeTop + storeSize + Math.round(width * 0.04) : ruleY + Math.round(width * 0.04);
     const bandTop = top - Math.round(width * 0.04);
     // 2026-11-29、たけしさんの指摘「色が抜けて、おいしそうに見えない」。店名の行を足して帯が画面の半分近くまで伸び、
     // 料理の上に3割の黒がかかっていた。帯は薄くし(0.3→0.14)、読みやすさは文字ごとのにじみ(pushWithHalo)で保つ。
-    parts.push(...softBand(bandTop, subTop + subSize + Math.round(width * 0.04) - bandTop, style === 'mincho' ? 0.34 : 0.14));
+    parts.push(...softBand(bandTop, bandBottom - bandTop, style === 'mincho' ? 0.34 : 0.14));
     if (style === 'hand') {
       pushWithHalo(parts, `fontfile='${styleFont(f.sub)}':textfile='${write('store', STORE_TEXT)}':fontsize=${storeSize}:x=(w-text_w)/2:y=${storeTop}:${fadeIn(0.9)}`, accentColor, Math.max(2, Math.round(storeSize * 0.1)));
     }
@@ -191,18 +186,14 @@ function buildStyledOverlay(style, dishName, { width, height }, workDir) {
     });
     const ruleW = Math.round(width * 0.16);
     parts.push(`drawbox=x=(iw-${ruleW})/2:y=${ruleY}:w=${ruleW}:h=2:color=${accentColor}@0.9:t=fill:enable='gte(t,0.9)'`);
-    pushWithHalo(parts, `fontfile='${styleFont(f.sub)}':textfile='${write('sub', ACCESS_TEXT)}':fontsize=${subSize}:x=(w-text_w)/2:y=${subTop}:${fadeIn(1.0)}`, 'white', Math.max(2, Math.round(subSize * 0.12)));
   } else {
-    // label: 白い札に料理名(こげ茶)、その下に赤い小さな札で「富士駅から徒歩10分」。左から滑り込む。
+    // label: 白い札に料理名(こげ茶)。左から滑り込む。
     const pad = Math.round(titleSize * 0.28);
-    const subSize = Math.round(width * 0.04);
     lines.forEach((line, i) => {
       const y = top + i * (titleSize + pad * 2 + 6);
       const start = 0.3 + i * 0.15;
       parts.push(`drawtext=fontfile='${styleFont(f.title)}':textfile='${write('title' + i, line)}':fontsize=${titleSize}:fontcolor=0x3B2A20:box=1:boxcolor=white@0.92:boxborderw=${pad}:x='(w-text_w)/2-50*(1-min(1,max(0,(t-${start})/0.5)))':y=${y}:${fadeIn(start, 0.5)}`);
     });
-    const subTop = top + lines.length * (titleSize + pad * 2 + 6) + Math.round(subSize * 0.5);
-    parts.push(`drawtext=fontfile='${styleFont(f.sub)}':textfile='${write('sub', ACCESS_TEXT)}':fontsize=${subSize}:fontcolor=white:box=1:boxcolor=0xB03A2E@0.92:boxborderw=${Math.round(subSize * 0.35)}:x=(w-text_w)/2:y=${subTop}:${fadeIn(0.9, 0.5)}`);
   }
   return parts.join(',');
 }
@@ -237,7 +228,11 @@ function renderFinalVideo(inputVideoPath, musicPath, outputPath, { dishName, wor
   // 2026-11-29、色抜けの対策。①Geminiの動画は色の約束ごとがBT.601(smpte170m)なのに、出力をBT.709と書いていたので、
   // 赤みが落ちて見えていた。BT.601のものは、BT.709に正しく変換してから書く。②料理がおいしそうに見えるよう、
   // ほんの少しだけ鮮やかに(彩度+12%・コントラスト+4%)。文字入れの前にかけて、文字の色は変えない。
-  const grade = 'eq=saturation=1.12:contrast=1.04';
+  // 2026-12-15、たけしさんの指摘「色が薄い・薄暗い・料理が引き立たない」で強めた。黒は締めたまま中間の明るさを上げ(curves)、
+  // くすんだ色ほど鮮やかに(vibrance)、中間と明るい所を少し暖かく(colorbalance)、輪郭をくっきり(unsharp)。
+  // ガンマで全体を底上げする案は、白っぽくぼやけたので不採用。
+  const grade = "eq=saturation=1.12:contrast=1.04,curves=all='0/0 0.2/0.21 0.5/0.6 0.8/0.88 1/1',vibrance=intensity=0.4," +
+    'colorbalance=rs=0.02:bs=-0.03:rm=0.06:gm=0.01:bm=-0.06:rh=0.03:bh=-0.04,unsharp=5:5:0.8';
   const matrix = /^(smpte170m|bt470bg|bt601)/.test(info.colorSpace) ? 'colormatrix=bt601:bt709,' : '';
   vchain = `${matrix}${grade},${vchain}`;
   const vol = meanVolumeDb(inputVideoPath);
