@@ -123,5 +123,28 @@
       "v1_ChdWdWtnYTRLZUd0V2NfdU1QcVkyOWtRaxIXVnVrZ2E0S2VHdFdjX3VNUHFZMjlrUWs",
       "v1_ChdldWtnYTlXNUY0S2ItOFlQeHVMYWdBaxIXZXVrZ2E5VzVGNEtiLThZUHh1TGFnQWs"
     ]
+  },
+  {
+    "at": "2026-12-22T15:32:58.108Z",
+    "photo": "イカと玉ねぎ、ニンニクの効いたイカスミ炒め.jpg",
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 16,
+    "usd": 1.12,
+    "result": "ok",
+    "reason": "料理は元写真と同じ、イカスミで黒い炒めにネギと唐辛子の糸をのせたもので、盛り付けも変わっていません。カメラが寄ったり回り込んだりして奥の店内や厨房が動いて見え、お皿だけが回っている様子はありません。湯気は自然で、ゆがみや崩れ、人や手の映り込みも見当たりません。",
+    "portrait": true,
+    "style": "outpaint-2shots",
+    "outpaint": {
+      "outpainted": false,
+      "ssim": 1,
+      "model": null
+    },
+    "action": "Gentle wisps of steam rising and curling from the hot, glossy squid ink stir-fry, with a subtle glistening shimmer on the black sauce; the thin red chili threads stay still.",
+    "camera": "low-orbit + push-macro",
+    "prompt": "[1] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Squid ink stir-fry with squid, onion and plenty of garlic\" served in a long white oval porcelain bowl, on a worn wooden bar counter (black-and-white gingham napkin and plates in the background, black chairs, metal bar stools, a wooden box, dark bar shelves). Gentle wisps of steam rise and curl from the hot, glossy black stir-fry throughout the entire shot, never freezing, with a subtle shimmering glisten on the sauce. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-3 seconds the camera smoothly lowers toward table height while moving a little closer to the dish; 3-8 seconds it glides sideways in a slow arc of about 25 degrees around the dish, the background bar stools and chairs visibly sliding past behind the bowl, ending on a low, glossy hero view of the chili threads and green onions. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.\n[2] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Squid ink stir-fry with squid, onion and plenty of garlic\" served in a long white oval porcelain bowl, on a worn wooden bar counter (black-and-white gingham napkin and plates in the background, black chairs, metal bar stools, a wooden box, dark bar shelves). Gentle wisps of steam rise and curl from the hot, glossy black stir-fry throughout the entire shot, never freezing, with a soft shimmering glisten on the sauce. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-2 seconds the camera holds the start framing of the whole bowl; 2-7 seconds it pushes in slowly and steadily toward the center of the dish where the red chili threads and bright green onions sit on the glossy black squid; 7-8 seconds it settles on a close-up with steam and sauce gloss clearly visible and the background softly blurred. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.",
+    "interactionIds": [
+      "v1_ChdUSmdxYTV2SkhPcVY2ZGtQcTl6QnlRURIXVEpncWE1dkpIT3FWNmRrUHE5ekJ5UVE",
+      "v1_ChdjcGdxYS15NkhJMnAtOFlQaE9mXzhBZxIXY3BncWEteTZISTJwLThZUGhPZl84QWc"
+    ]
   }
 ]
