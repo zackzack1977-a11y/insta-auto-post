@@ -2,8 +2,11 @@ name: 動画の作り置き(Gemini)
 
 # 写真から、Gemini API(gemini-omni-1.2-flash)で作り置きの動画を作る(src/gen-video.js)。
 # 2026-11-25から: 上下を描き足した縦長の画像から、8秒×2場面を作ってつなぐ。1品約1.19ドル。お金の守りは gen-video.js の冒頭を参照。
-# 今は手動だけ。試しの1本がよければ、定期実行(schedule)を足す。
+# 2026-12-22から定期実行(たけしさんの決定、週3本・月に約15ドルまで)。月水金の投稿の前の日(日・火・木)の朝9時(日本時間)に頼む。
+# GitHubの定期実行は数時間遅れるが、次の朝9時の投稿には間に合う。使える在庫が2本以上・この7日間に3本作った・今月15ドル、のどれかで作らない。
 on:
+  schedule:
+    - cron: '0 0 * * 0,2,4'
   workflow_dispatch:
     inputs:
       photo:
@@ -62,7 +65,9 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
           MONTHLY_CAP_USD: '15'
-          STOCK_TARGET: '6'
+          STOCK_TARGET: '2'
+          WEEKLY_MAX: '3'
+          PHOTO_LOW: '6'
         run: node src/gen-video.js
 
       - uses: actions/upload-artifact@v4

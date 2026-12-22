@@ -18,6 +18,8 @@
 //   ・今月の合計(日本時間の月)+今回の分が MONTHLY_CAP_USD(既定15ドル)を超えるなら作らない
 //   ・定期実行では、使える在庫が STOCK_TARGET 本(既定6)以上あれば作らない(手動実行の FORCE=true は除く)
 //   ・同じ写真が2回不合格・失敗したら、候補から外す
+//   ・2026-12-22から定期実行(日・火・木)。定期では、この7日間に WEEKLY_MAX 本(既定3)作っていたら作らない
+//   ・名前違いで載せ済みと同じ料理は、作る前にClaudeに聞いて外す(sameDishAs)
 //
 // 環境変数: GEMINI_API_KEY, ANTHROPIC_API_KEY, LINE_CHANNEL_ACCESS_TOKEN, LINE_USER_ID,
 //           GITHUB_REPOSITORY, GITHUB_REF_NAME, MAX_VIDEOS, DURATION_SEC, MONTHLY_CAP_USD, STOCK_TARGET,
@@ -52,6 +54,10 @@ const COST_PER_PHOTO = Math.round((estimateUsd(SHOT_SEC) * SHOTS + USD_PER_IMAGE
 const MONTHLY_CAP_USD = Number(env.MONTHLY_CAP_USD) > 0 ? Number(env.MONTHLY_CAP_USD) : 15;
 const STOCK_TARGET = parseInt(env.STOCK_TARGET, 10) > 0 ? parseInt(env.STOCK_TARGET, 10) : 6;
 const FORCE = env.FORCE === 'true';
+// 2026-12-22 定期実行にしたときの歯止め(たけしさんの決定、週3本まで)。手動実行(FORCE)は数えるが止めない
+const WEEKLY_MAX = parseInt(env.WEEKLY_MAX, 10) > 0 ? parseInt(env.WEEKLY_MAX, 10) : 3;
+// 動画にできる写真がこの枚数以下になったら、日曜の回に写真を足してもらう知らせを出す
+const PHOTO_LOW = parseInt(env.PHOTO_LOW, 10) > 0 ? parseInt(env.PHOTO_LOW, 10) : 6;
 const DRY_RUN = env.DRY_RUN === 'true';
 const NO_PUSH = env.NO_PUSH === 'true';
 const MAX_FAILS_PER_PHOTO = 2;
@@ -146,6 +152,53 @@ function pickCandidates(log) {
   // 縦長を先に、次に不合格の少ない順、最後に名前順
   list.sort((a, b) => (a.portrait !== b.portrait ? (a.portrait ? -1 : 1) : a.fails - b.fails || a.f.localeCompare(b.f, 'ja')));
   return list;
+}
+// 2026-12-22: 名前違いで同じ料理を作らないための見張り(たけしさんの決定で定期実行にしたため)。
+// 載せ済み(posted.json)・しくみの外で載せた料理(data/posted-outside.json)・動画のある未投稿の写真と、
+// 料理として同じかをClaudeに聞く(文字だけ、1回ほぼ0.01ドル以下)。同じなら video-skip.json に入れて二度と作らない。
+const OUTSIDE_FILE = path.join(ROOT, 'data', 'posted-outside.json');
+function dishOf(f) {
+  return path.parse(f).name.replace(/\s*\(\d+\)$/, '').replace(/\s*-\s*コピー$/, '');
+}
+async function sameDishAs(candFile) {
+  const posted = loadPostedList().map((e) => e.photo);
+  const outside = fs.existsSync(OUTSIDE_FILE) ? JSON.parse(fs.readFileSync(OUTSIDE_FILE, 'utf8')) : [];
+  const postedSet = new Set(posted);
+  const withVideo = fs
+    .readdirSync(PHOTOS_DIR)
+    .filter((f) => f !== candFile && IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase()) && !postedSet.has(f) && findPremadeVideoPath(f));
+  const others = [...new Set([...posted, ...withVideo].map(dishOf).concat(outside))];
+  if (others.includes(dishOf(candFile))) return dishOf(candFile); // 名前がそのまま同じ
+  if (others.length === 0) return null;
+  const text = await askClaude(
+    [
+      {
+        type: 'text',
+        text:
+          'お店のメニューの料理名の一覧です。\n' +
+          others.map((n) => '- ' + n).join('\n') +
+          `\n\n新しい料理名「${dishOf(candFile)}」は、この一覧のどれかと「同じ料理」ですか?\n` +
+          '言い方・語順・飾りの言葉が違うだけなら同じ料理です(例: 「マグロユッケ」と「マグロのユッケ仕立て」、「野菜スティック」と「10種の野菜の野菜スティック」)。\n' +
+          '主な食材か作り方がはっきり違うなら別の料理です(例: 「から揚げ」と「から揚げのチリソース和え」は別)。\n' +
+          '答えはJSONだけ: {"same": true か false, "match": "同じなら一覧の名前、違えば空"}',
+      },
+    ],
+    4000
+  );
+  if (!text) return null; // 答えが無いときは止めない(作ったあとの確認と、投稿前の確認がある)
+  const j = parseJson(text);
+  return j.same && j.match ? String(j.match) : null;
+}
+function addSkip(photo, reason) {
+  const list = fs.existsSync(SKIP_FILE) ? JSON.parse(fs.readFileSync(SKIP_FILE, 'utf8')) : [];
+  if (list.some((e) => e.photo === photo)) return;
+  list.push({ photo, since: new Date().toISOString().slice(0, 10), reason });
+  fs.writeFileSync(SKIP_FILE, JSON.stringify(list, null, 2) + '\n');
+}
+// この7日間に実際に作った本数(見本づくり・試しは数えない)
+function madeLast7Days(log) {
+  const since = Date.now() - 7 * 24 * 3600 * 1000;
+  return log.filter((e) => new Date(e.at).getTime() >= since && (e.usd || 0) > 0 && !/^(remake-sample|outpaint-test)/.test(e.photo)).length;
 }
 function countReady() {
   const posted = new Set(loadPostedList().map((e) => e.photo));
@@ -419,6 +472,13 @@ async function main() {
     return;
   }
 
+  const week = madeLast7Days(log);
+  console.log(`この7日間に作った本数: ${week}本(上限 ${WEEKLY_MAX}本)`);
+  if (!FORCE && week >= WEEKLY_MAX) {
+    console.log('この7日間の上限に届いているので、今日は作りません');
+    return;
+  }
+
   let cands = pickCandidates(log);
   if (env.PHOTO) cands = cands.filter((c) => c.f === env.PHOTO);
   if (cands.length === 0) {
@@ -427,8 +487,40 @@ async function main() {
     return;
   }
 
+  // 名前違いで載せ済みと同じ料理は、作る前に外す(外した写真は video-skip.json に残る)
+  const picked = [];
+  let skippedSame = false;
+  for (const c of cands) {
+    if (picked.length >= MAX_VIDEOS) break;
+    const match = DRY_RUN ? null : await sameDishAs(c.f).catch((e) => (console.warn('同じ料理の見張りでエラー(続けます): ' + e.message), null));
+    if (match) {
+      console.log(`「${c.f}」は「${match}」と同じ料理とみて、作らずに外します`);
+      addSkip(c.f, `載せ済み・作り置き済みの「${match}」と同じ料理(名前違い)とみて外した(${new Date().toISOString().slice(0, 10)}、自動)`);
+      skippedSame = true;
+      continue;
+    }
+    picked.push(c);
+  }
+  // 写真の残り(まだ載せていない料理で、動画にできるもの)が少なくなったら、写真を足してもらう(日曜の回だけ、週1回)
+  const photosLeft = pickCandidates(log).length; // 外した分を除いた、いまの残り
+  const isSundayJst = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', weekday: 'short' }).format(new Date()) === 'Sun';
+  console.log(`動画にできる写真の残り: ${photosLeft}枚(この回で作る分を含む)`);
+  if (!FORCE && isSundayJst && photosLeft <= PHOTO_LOW) {
+    await pushLine([{ type: 'text', text: `【動画の作り置き】まだ載せていない料理の写真が、残り${photosLeft}枚です(週3本で、約${Math.max(1, Math.floor(photosLeft / 3))}週間分)。新しい料理の写真を photos に足してください。載せ済みと同じ料理は、名前を変えても入れないでください。` }]);
+  }
+  if (skippedSame && !NO_PUSH && !DRY_RUN && picked.length === 0) {
+    git(['add', path.relative(ROOT, SKIP_FILE)]);
+    git(['commit', '-m', '動画の作り置き: 名前違いで同じ料理の写真を候補から外す']);
+    git(['pull', '--rebase', '--autostash', 'origin', branch]);
+    git(['push', 'origin', branch]);
+  }
+  if (picked.length === 0) {
+    console.log('作れる写真が残っていません');
+    return;
+  }
+
   const results = [];
-  for (const cand of cands.slice(0, MAX_VIDEOS)) {
+  for (const cand of picked) {
     const cost = COST_PER_PHOTO;
     if (!DRY_RUN && spentThisMonth(log) + cost > MONTHLY_CAP_USD) {
       const msg = `【動画の作り置き】今月の動画代が上限($${MONTHLY_CAP_USD})に届くので、作るのを止めました。今月の合計: $${spentThisMonth(log).toFixed(2)}`;
@@ -445,6 +537,7 @@ async function main() {
 
   // 合格した動画を videos/ に入れ、仕上がりの見本(文字入れ+BGM)も作る
   const toAdd = [path.relative(ROOT, LOG_FILE)];
+  if (skippedSame) toAdd.push(path.relative(ROOT, SKIP_FILE));
   for (const r of results) {
     if (r.entry.result !== 'ok') continue;
     const dest = path.join(PREMADE_VIDEOS_DIR, path.parse(r.entry.photo).name + '.mp4');
