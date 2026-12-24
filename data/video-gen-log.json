@@ -146,5 +146,28 @@
       "v1_ChdUSmdxYTV2SkhPcVY2ZGtQcTl6QnlRURIXVEpncWE1dkpIT3FWNmRrUHE5ekJ5UVE",
       "v1_ChdjcGdxYS15NkhJMnAtOFlQaE9mXzhBZxIXY3BncWEteTZISTJwLThZUGhPZl84QWc"
     ]
+  },
+  {
+    "at": "2026-12-24T05:07:05.177Z",
+    "photo": "カマンベールチーズのチーズスティック.jpg",
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 16,
+    "usd": 1.12,
+    "result": "ok",
+    "reason": "料理(チーズスティック、パセリ、サルサ、包み紙)は元写真と同じ盛り付けで、変形や崩れも見当たらない。カメラが高い位置から低い位置へ動くのに合わせて奥の店内も変わっており、皿だけが回ったり突然切り替わったりしていない。湯気が加わっただけで、人や手も映っていない。",
+    "portrait": true,
+    "style": "outpaint-2shots",
+    "outpaint": {
+      "outpainted": false,
+      "ssim": 1,
+      "model": null
+    },
+    "action": "Gentle wisps of steam rise from the hot golden fried cheese sticks and curl softly upward throughout the entire shot, with a slight glisten on the crispy wrappers; the salsa stays calm with no bubbling.",
+    "camera": "crane-down + push-macro",
+    "prompt": "[1] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Camembert Cheese Sticks\" served on a white square plate, on a dark wooden table (golden fried cheese sticks, brown parchment paper printed with orange text, a small glass bowl of chunky tomato salsa, the edge of a metal spoon, a fresh parsley sprig, dark chairs blurred in the background). Gentle wisps of steam rise from the hot golden fried sticks and curl softly upward throughout the entire shot, never freezing, with a slight glisten on the crispy wrappers. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-2s start slightly higher than the start frame looking down at the dish; 2-6s the camera slowly descends toward a low, heroic eye-level angle facing the sticks while drifting gently to the right; 6-8s settle at low angle with the sticks and parsley prominent. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.\n[2] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Camembert Cheese Sticks\" served on a white square plate, on a dark wooden table (golden fried cheese sticks, brown parchment paper printed with orange text, a small glass bowl of chunky tomato salsa, the edge of a metal spoon, a fresh parsley sprig, dark chairs blurred in the background). Gentle wisps of steam rise from the hot golden fried sticks and curl softly upward throughout the entire shot, never freezing, with a slight glisten on the crispy wrappers. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-2s hold the start framing with a barely perceptible drift; 2-7s a slow, steady push-in toward the golden fried sticks and parsley, with the salsa bowl sliding to the edge of frame; 7-8s end in a close-up where the crisp texture, glistening golden surface and rising steam are clearly visible. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.",
+    "interactionIds": [
+      "v1_ChduS2dzYTczMUZxLXBqZG9QMF9DV2tRaxIXbktnc2E3MzFGcS1wamRvUDBfQ1drUWs",
+      "v1_Chd2cWdzYTVuZUZjeWpuODhQNElxZmdBYxIXdnFnc2E1bmVGY3lqbjg4UDRJcWZnQWM"
+    ]
   }
 ]
