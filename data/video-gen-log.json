@@ -169,5 +169,28 @@
       "v1_ChduS2dzYTczMUZxLXBqZG9QMF9DV2tRaxIXbktnc2E3MzFGcS1wamRvUDBfQ1drUWs",
       "v1_Chd2cWdzYTVuZUZjeWpuODhQNElxZmdBYxIXdnFnc2E1bmVGY3lqbjg4UDRJcWZnQWM"
     ]
+  },
+  {
+    "at": "2026-12-27T04:38:39.642Z",
+    "photo": "ツブ貝とカブ、ブロッコリーのガーリッククリーム煮.jpg",
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 16,
+    "usd": 1.12,
+    "result": "ok",
+    "reason": "料理は元写真と同じ内容(ツブ貝、野菜、クリームソース、パセリと粉唐辛子)で、器とパンの向きも終始同じ。カメラが寄って引くだけで、お皿が回る動きや急な切り替わりはない。湯気が足されているが問題なし。崩れや人の姿もない。",
+    "portrait": true,
+    "style": "outpaint-2shots",
+    "outpaint": {
+      "outpainted": false,
+      "ssim": 1,
+      "model": null
+    },
+    "action": "Soft steam rising and curling from the hot creamy sauce, with a gentle glistening shimmer on the cream and a few slow, small bubbles at the sauce edges",
+    "camera": "push-macro + crane-down",
+    "prompt": "[1] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Garlic cream stew of whelk, turnip and broccoli\" served in a white ceramic baking dish with two handles on a round wooden board, on a dark polished wooden bar counter (slices of white bread standing at the left of the dish, a white paper napkin edge, dark bar background). Soft steam keeps rising and curling from the hot creamy sauce during the entire shot, with a gentle glisten on the cream and a few slow, small bubbles at the sauce edges, never freezing. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-1 s hold on the start framing of the whole dish; 1-7 s a slow, steady push-in toward the center of the dish where the whelk pieces, creamy sauce, paprika and parsley flecks look most appetizing, with a very slight downward drift; 7-8 s settle on a close-up with steam and glossy cream clearly visible. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.\n[2] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Garlic cream stew of whelk, turnip and broccoli\" served in a white ceramic baking dish with two handles on a round wooden board, on a dark polished wooden bar counter (slices of white bread standing at the left of the dish, a white paper napkin edge, dark bar background). Soft steam keeps rising and curling from the hot creamy sauce during the entire shot, with a gentle glisten on the cream and a few slow, small bubbles at the sauce edges, never freezing. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-1 s start slightly higher than the start framing, looking down at the dish; 1-7 s the camera slowly descends toward a low, heroic eye-level angle facing the dish while drifting gently sideways to the right, the dark bar background sliding past with soft parallax; 7-8 s hold at the low angle with the steam rising in front of the dark background. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.",
+    "interactionIds": [
+      "v1_ChdiSll3YTRtWUhlS01qTWNQM0xlNTJROBIXYkpZd2E0bVlIZUtNak1jUDNMZTUyUTg",
+      "v1_ChdqWll3YTlIUkVhMzctc0FQX1lLN3NBMBIXalpZd2E5SFJFYTM3LXNBUF9ZSzdzQTA"
+    ]
   }
 ]
