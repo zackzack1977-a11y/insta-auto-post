@@ -192,5 +192,28 @@
       "v1_ChdiSll3YTRtWUhlS01qTWNQM0xlNTJROBIXYkpZd2E0bVlIZUtNak1jUDNMZTUyUTg",
       "v1_ChdqWll3YTlIUkVhMzctc0FQX1lLN3NBMBIXalpZd2E5SFJFYTM3LXNBUF9ZSzdzQTA"
     ]
+  },
+  {
+    "at": "2026-12-31T05:17:29.793Z",
+    "photo": "ラビオリとキノコのクリームソース.jpg",
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 16,
+    "usd": 1.12,
+    "result": "ok",
+    "reason": "料理は元写真と同じラビオリとキノコのクリームソースで、焼き色や香辛料の位置も保たれています。カメラが寄ったり引いたりしているだけで、奥のテーブルの反射も一緒に動いており、お皿が回っている様子はありません。ゆがみや崩れ、人や手の映り込みも見当たらず、場面の途中での急な切り替わりもありません。湯気が出ていますが、不自然ではありません。",
+    "portrait": true,
+    "style": "outpaint-2shots",
+    "outpaint": {
+      "outpainted": false,
+      "ssim": 1,
+      "model": null
+    },
+    "action": "Soft steam rising and curling from the hot, torched cream sauce, with a gentle glisten on the melted cheese surface",
+    "camera": "push-macro + crane-down",
+    "prompt": "[1] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Ravioli with Mushroom Cream Sauce\" served on a white round plate, on a dark worn wooden bar counter (shimeji-style mushrooms, creamy white sauce with torched brown spots, sprinkled herbs and red spice flakes, blurred dark bar background with a wooden box). Soft wisps of steam rise and curl from the hot creamy sauce during the entire shot, never freezing, while the glossy sauce gently glistens. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-2s hold the start framing of the whole plate with a very slight drift; 2-6s a slow, steady push-in toward the mushrooms and torched sauce at the center of the dish; 6-8s settle into a close-up where steam, glossy cream and toasted spots are clearly visible. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.\n[2] Vertical 9:16, 8 seconds, one continuous take with no cuts, photorealistic cinematic food commercial of \"Ravioli with Mushroom Cream Sauce\" served on a white round plate, on a dark worn wooden bar counter (shimeji-style mushrooms, creamy white sauce with torched brown spots, sprinkled herbs and red spice flakes, blurred dark bar background with a wooden box). Soft wisps of steam rise and curl from the hot creamy sauce during the entire shot, never freezing, while the glossy sauce gently glistens. The plate, the food and everything on the table stay perfectly still and fixed in place; they never rotate, spin, turn or slide. Only the camera moves. Camera choreography: 0-2s start slightly higher than the start frame, looking down at the whole plate; 2-6s the camera slowly descends toward a low, heroic eye-level angle facing the dish while drifting gently sideways to the right, the background sliding past with soft parallax; 6-8s hold the low angle with the mushrooms and creamy sauce glowing. Smooth gimbal movement, shallow depth of field, warm moody bar lighting, appetizing highlights. Keep every item the same as in the image, keep the table, napkins and background natural and undistorted, do not add ingredients, do not deform the food or the dishware. No people, no faces, no hands, no arms. No speech, no music. No text, no logos, no watermark.",
+    "interactionIds": [
+      "v1_ChdpZVUxYS1YbUpZZlpfUFVQaU9LdjJBTRIXaWVVMWEtWG1KWWZaX1BVUGlPS3YyQU0",
+      "v1_ChdwLVUxYTVic0ZKLVpfdU1QeU5PbHdBOBIXcC1VMWE1YnNGSi1aX3VNUHlOT2x3QTg"
+    ]
   }
 ]
